@@ -15,7 +15,10 @@
     starship
     uv
     zoxide
+    nil
   ];
+
+  programs.direnv.enable = true;
 
   programs.zsh.enable = true;
   # Prompt config lives in .config/starship.toml.
