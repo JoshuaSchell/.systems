@@ -1,4 +1,4 @@
 a.out
 .DS_Store
-.envrc
+.envrc.local
 .env
