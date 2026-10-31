@@ -1,5 +1,4 @@
 # Starship prompt: https://starship.rs/config/
-# jj modules aren't included in $all, so they're listed explicitly.
 format = """
 $directory\
 $jj_change\
