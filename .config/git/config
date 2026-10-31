@@ -1,0 +1,7 @@
+[init]
+  defaultBranch = main
+[user]
+  name = Josh Schell
+  email = 98379773+JoshuaSchell@users.noreply.github.com
+[pull]
+  rebase = true
