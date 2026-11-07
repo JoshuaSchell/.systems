@@ -5,17 +5,23 @@
   nix.settings.experimental-features = "nix-command flakes";
 
   environment.systemPackages = with pkgs; [
+    # Utilities
     btop
+    starship
+    zoxide
+
+    # VCS
     gh
     git
-    helix
     jujutsu
     lazygit
-    rustup
-    starship
-    uv
-    zoxide
+
+    # Global Programming
+    helix
     nil
+    nixd
+    rustup
+    uv
   ];
 
   programs.direnv.enable = true;
