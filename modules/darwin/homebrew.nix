@@ -6,6 +6,7 @@
     brews = [ ];
     taps = [ ];
     casks = [
+      "anomalyco/tap/hex"
       "discord"
       "ghostty"
       "zed"
