@@ -7,10 +7,8 @@
     taps = [ ];
     casks = [
       "anomalyco/tap/hex"
-      "ardia"
       "discord"
       "claude"
-      "t3-code@nightly"
       "zed"
       "zen"
       "zotero"

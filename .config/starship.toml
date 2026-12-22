@@ -1,22 +1,4 @@
 # Starship prompt: https://starship.rs/config/
 format = """
 $directory\
-$jj_change\
-$jj_bookmark\
-$jj_status\
-$jj_metrics\
 $all"""
-
-# jj keeps git's HEAD detached, so the git modules only show noise
-# ("on HEAD (abc123) [!]") in jj repos.
-[git_branch]
-disabled = true
-
-[git_commit]
-disabled = true
-
-[git_state]
-disabled = true
-
-[git_status]
-disabled = true

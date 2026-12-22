@@ -8,7 +8,6 @@
   home-manager.users.${user}.home.stateVersion = "24.05";
 
   system.defaults.dock.persistent-apps = [
-    "/Applications/Ghostty.app"
     "/Applications/Rex.app"
     "/Applications/Ardia.app"
     "/Applications/Zed.app"

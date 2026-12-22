@@ -13,69 +13,77 @@
     };
   };
 
-  outputs = { self, nixpkgs, nix-darwin, home-manager, ... } @ inputs:
+  outputs =
+    {
+      self,
+      nixpkgs,
+      nix-darwin,
+      home-manager,
+      ...
+    }@inputs:
     let
+      inherit (nixpkgs.lib) genAttrs;
+
       user = "josh";
 
-      hmModule = host: {
-        home-manager = {
-          useGlobalPkgs = true;
-          useUserPackages = true;
-          extraSpecialArgs = { inherit inputs user host; };
-          users.${user}.imports = [ ./home.nix ];
+      # Everything a machine gets besides its platform's own modules.
+      mkHost =
+        {
+          builder,
+          platformModules,
+        }:
+        host:
+        let
+          specialArgs = {
+            inherit
+              inputs
+              self
+              user
+              host
+              ;
+          };
+        in
+        builder {
+          inherit specialArgs;
+          modules = platformModules ++ [
+            ./modules/shared
+            ./hosts/${host}
+            {
+              home-manager = {
+                useGlobalPkgs = true;
+                useUserPackages = true;
+                extraSpecialArgs = specialArgs;
+                users.${user}.imports = [ ./modules/home ];
+              };
+            }
+          ];
         };
+
+      mkDarwin = mkHost {
+        builder = nix-darwin.lib.darwinSystem;
+        platformModules = [
+          ./modules/darwin
+          home-manager.darwinModules.home-manager
+        ];
       };
 
-      # macOS machine: $ sudo darwin-rebuild switch --flake .#<host>
-      mkDarwin =
-        host:
-        nix-darwin.lib.darwinSystem {
-          specialArgs = {
-            inherit
-              inputs
-              self
-              user
-              host
-              ;
-          };
-          modules = [
-            ./modules/shared
-            ./modules/darwin
-            ./hosts/${host}
-            home-manager.darwinModules.home-manager
-            (hmModule host)
-          ];
-        };
-
-      # NixOS machine: $ sudo nixos-rebuild switch --flake .#<host>
-      mkNixos =
-        host:
-        nixpkgs.lib.nixosSystem {
-          specialArgs = {
-            inherit
-              inputs
-              self
-              user
-              host
-              ;
-          };
-          modules = [
-            ./modules/shared
-            ./modules/nixos
-            ./hosts/${host}
-            home-manager.nixosModules.home-manager
-            (hmModule host)
-          ];
-        };
+      mkNixos = mkHost {
+        builder = nixpkgs.lib.nixosSystem;
+        platformModules = [
+          ./modules/nixos
+          home-manager.nixosModules.home-manager
+        ];
+      };
     in
     {
-      darwinConfigurations = {
-        pro = mkDarwin "pro";
-      };
+      # To add a machine: create hosts/<name>/default.nix (hostPlatform and
+      # stateVersions, see hosts/pro; on NixOS also import its
+      # hardware-configuration.nix), then add <name> to the matching list.
 
-      nixosConfigurations = {
-        # server = mkNixos "server";
-      };
+      # $ sudo darwin-rebuild switch --flake .#<name>
+      darwinConfigurations = genAttrs [ "pro" ] mkDarwin;
 
+      # $ sudo nixos-rebuild switch --flake .#<name>
+      nixosConfigurations = genAttrs [ ] mkNixos;
     };
 }
