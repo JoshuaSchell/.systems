@@ -26,10 +26,7 @@ cd ~/.systems
 sudo nix run nix-darwin/master#darwin-rebuild -- switch --flake ".#<host>"
 ```
 
-By hand:
-
-- Install Rex; it has no Homebrew cask.
-- Allow skhd in System Settings > Privacy & Security > Accessibility.
+By hand: allow skhd in System Settings > Privacy & Security > Accessibility.
 
 ## Apply changes
 

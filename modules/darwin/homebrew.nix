@@ -11,6 +11,7 @@
       "claude"
       "claude-code"
       "helium-browser"
+      "rex-app"
       "t3-code@nightly"
       "zed"
       "zen"
