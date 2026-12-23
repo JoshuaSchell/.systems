@@ -9,6 +9,7 @@
       "anomalyco/tap/hex"
       "discord"
       "claude"
+      "claude-code"
       "helium-browser"
       "t3-code@nightly"
       "zed"
