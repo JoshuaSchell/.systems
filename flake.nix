@@ -81,7 +81,7 @@
       # hardware-configuration.nix), then add <name> to the matching list.
 
       # $ sudo darwin-rebuild switch --flake .#<name>
-      darwinConfigurations = genAttrs [ "pro" ] mkDarwin;
+      darwinConfigurations = genAttrs [ "pro" "mini" ] mkDarwin;
 
       # $ sudo nixos-rebuild switch --flake .#<name>
       nixosConfigurations = genAttrs [ ] mkNixos;

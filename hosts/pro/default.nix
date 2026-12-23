@@ -9,7 +9,7 @@
 
   system.defaults.dock.persistent-apps = [
     "/Applications/Rex.app"
-    "/Applications/Ardia.app"
+    "/Applications/Zen.app"
     "/Applications/Zed.app"
     "/System/Applications/Mail.app"
   ];

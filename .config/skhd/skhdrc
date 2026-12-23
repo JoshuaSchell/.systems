@@ -1,5 +1,5 @@
 # App launchers. Reload after editing: skhd --reload
 ctrl - 1 : open -a "Rex"
-ctrl - 2 : open -a "Ardia"
+ctrl - 2 : open -a "Zen"
 ctrl - 3 : open -a "Zed"
 ctrl - 4 : open -a "Mail"
