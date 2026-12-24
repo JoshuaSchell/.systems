@@ -13,6 +13,7 @@ in
 {
   xdg.configFile = lib.genAttrs configEntries (name: {
     source = configDir + "/${name}";
+    recursive = true; # link files, not folders, so apps can write their own files alongside
   });
 
   programs.home-manager.enable = true;
