@@ -1,6 +1,6 @@
 #!/bin/bash
-# Set up a fresh machine and do its first build. A Mac also gets command line
-# tools, Homebrew and Nix (Lix) first.
+# Set up a fresh machine and do its first build.
+# A Mac also gets command line tools, Homebrew and Nix (Lix) first.
 # Usage: ./install.sh <host>    where <host> is a folder in hosts/
 # Finished steps are skipped, so it is safe to run again if something fails.
 set -euo pipefail
