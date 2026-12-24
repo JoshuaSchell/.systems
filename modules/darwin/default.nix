@@ -36,11 +36,13 @@
     finder.FXPreferredViewStyle = "clmv";
     loginwindow.GuestEnabled = false;
 
-    # macOS's own window shortcuts, by menu name. ^ is Control, ~ is Option.
-    CustomUserPreferences.NSGlobalDomain.NSUserKeyEquivalents = {
-      "Fill" = "^ ";
-      "Left" = "^~←";
-      "Right" = "^~→";
+    # macOS's own window shortcuts (System Settings > Keyboard > Keyboard Shortcuts >
+    # Windows). The numbers are Apple's: shortcut ID, then character, key and modifiers.
+    CustomUserPreferences."com.apple.symbolichotkeys".AppleSymbolicHotKeys = {
+      "60" = { enabled = false; }; # language switching, which also wants Control+Space
+      "237" = { enabled = true; value = { type = "standard"; parameters = [ 32 49 262144 ]; }; }; # fill: Control+Space
+      "240" = { enabled = true; value = { type = "standard"; parameters = [ 65535 123 9699328 ]; }; }; # left half: Control+Command+Left
+      "241" = { enabled = true; value = { type = "standard"; parameters = [ 65535 124 9699328 ]; }; }; # right half: Control+Command+Right
     };
 
     # Rex's settings window. Each rebuild resets these, so change them here too.
