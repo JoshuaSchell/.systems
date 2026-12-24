@@ -1,0 +1,54 @@
+{
+  "providerModelPreferences": {
+    "claudeAgent": {
+      "hiddenModels": [
+        "claude-haiku-4-5",
+        "claude-haiku-5-5",
+        "claude-sonnet-4-6",
+        "claude-sonnet-5",
+        "claude-opus-4-5",
+        "claude-opus-4-6",
+        "claude-opus-4-7",
+        "claude-opus-4-8",
+        "claude-opus-5",
+        "claude-fable-5",
+        "claude-fable-5-1",
+        "claude-sonnet-5-5",
+        "claude-opus-5-5"
+      ],
+      "modelOrder": []
+    }
+  },
+  "storageCleanup": {
+    "worktreeOnMerge": true,
+    "worktreeOnDelete": true
+  },
+  "telemetryTier": "off",
+  "telemetryTierUpdatedAt": "2026-12-24T05:08:14.599Z",
+  "autoUpdateProviders": true,
+  "defaultAutoPull": true,
+  "defaultModelSelection": {
+    "instanceId": "claudeAgent",
+    "model": "claude-opus-5-6",
+    "options": [
+      {
+        "id": "effort",
+        "value": "high"
+      }
+    ]
+  },
+  "providerDisplayNamesMigrated": true,
+  "idleCompaction": "onReturn",
+  "autoResumeLimitedThreads": true,
+  "defaultThreadEnvMode": "worktree",
+  "providerInstances": {
+    "codex": {
+      "driver": "codex",
+      "enabled": false
+    },
+    "claudeAgent": {
+      "driver": "claudeAgent",
+      "usageAccess": "allowed"
+    }
+  }
+}

@@ -52,6 +52,8 @@ By hand:
 - Sign in to Tailscale: `sudo tailscale up`. The install script runs this for you.
 - Turn on skhd and Hex in System Settings > Privacy & Security > Accessibility. The
   install script opens this page when it finishes.
+- In T3 Code, add the Nord theme (the Open VSX one by arcticicestudio) and use it for
+  dark mode. Its other settings come from this repo.
 
 ## Apply changes
 
