@@ -6,39 +6,45 @@ systems and machine replication
 
 Create the user as `josh`
 
-1. Install Apple's command line developer tools
+1. Install Apple's command line developer tools, which include `git`. Wait for the
+   installer window to finish.
 
    ```sh
    xcode-select --install
    ```
 
-2. Install Homebrew. nix-darwin manages packages but not Homebrew itself.
-
-   ```sh
-   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-   ```
-
-3. Install Nix, using the installer nix-darwin recommends. Open a new terminal afterwards.
-
-   ```sh
-   curl -sSf -L https://install.lix.systems/lix | sh -s -- install
-   ```
-
-4. Set up SSH for GitHub:
+2. Set up SSH for GitHub:
    - [Generate an SSH key and add it to the ssh-agent](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent)
    - [Add the SSH key to your GitHub account](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account)
 
-5. Clone this repo.
+3. Clone this repo. The first time, SSH asks whether to trust github.com: check the
+   fingerprint against [GitHub's list](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints)
+   and type `yes` in full.
 
    ```sh
    git clone git@github.com:JoshuaSchell/.systems.git ~/.systems
-   cd ~/.systems
    ```
 
-6. Run the first build.
+4. Run the install script with this machine's name from `hosts/` (`pro` or `mini`). It
+   installs Homebrew and Nix, then does the first build. It asks for your password, and
+   it can be run again if a step fails.
 
    ```sh
-   sudo nix run nix-darwin/master#darwin-rebuild -- switch --flake ".#<host>"
+   ~/.systems/install.sh mini
+   ```
+
+   Or run the same steps yourself:
+
+   ```sh
+   # Homebrew
+   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+   echo 'eval "$(/opt/homebrew/bin/brew shellenv zsh)"' >> ~/.zprofile
+
+   # Nix (Lix). Open a new terminal afterwards.
+   curl -fsSL https://install.lix.systems/lix | sh -s -- install
+
+   # First build
+   sudo nix run nix-darwin/master#darwin-rebuild -- switch --flake ~/.systems"#mini"
    ```
 
 By hand:
