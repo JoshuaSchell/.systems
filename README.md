@@ -1,24 +1,18 @@
 # .systems
 
-One folder per machine in `hosts/`: `pro` (MacBook Pro) and `mini` (Mac mini).
-Everything in `modules/` and `.config/` is shared. To add a machine, see the comment
-in `flake.nix`.
-
-Replace `<host>` below with the machine's name.
+systems and machine replication
 
 ## Set up a fresh Mac
 
-Create the user as `josh`, then:
+Create the user as `josh`
 
-1. Install Apple's command line developer tools, which include `git`. Wait for the
-   installer window to finish before moving on.
+1. Install Apple's command line developer tools
 
    ```sh
    xcode-select --install
    ```
 
-2. Install Homebrew. nix-darwin manages packages but not Homebrew itself. Run the
-   "Next steps" it prints so `brew` and `zed` are on PATH.
+2. Install Homebrew. nix-darwin manages packages but not Homebrew itself.
 
    ```sh
    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
