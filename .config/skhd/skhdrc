@@ -2,4 +2,6 @@
 ctrl - 1 : open -a "Rex"
 ctrl - 2 : open -a "Zen"
 ctrl - 3 : open -a "Zed"
-ctrl - 4 : open -a "Mail"
+ctrl - 4 : open -a "Claude"
+ctrl - 5 : open -a "T3 Code (Nightly)"
+ctrl - 6 : open -a "Mail"
