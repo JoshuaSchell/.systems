@@ -37,6 +37,7 @@
       }
     ]
   },
+  "projectSettingsFolded": true,
   "providerDisplayNamesMigrated": true,
   "idleCompaction": "onReturn",
   "autoResumeLimitedThreads": true,
