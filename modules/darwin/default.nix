@@ -36,6 +36,13 @@
     finder.FXPreferredViewStyle = "clmv";
     loginwindow.GuestEnabled = false;
 
+    # macOS's own window shortcuts, by menu name. ^ is Control, ~ is Option.
+    CustomUserPreferences.NSGlobalDomain.NSUserKeyEquivalents = {
+      "Fill" = "^ ";
+      "Left" = "^~←";
+      "Right" = "^~→";
+    };
+
     # Rex's settings window. Each rebuild resets these, so change them here too.
     CustomUserPreferences."com.superlogical.rex" = {
       "Workspace.appearance" = "dark";

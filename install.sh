@@ -18,6 +18,7 @@ fi
 # NixOS already has everything it needs to build.
 if ! grep -q 'hostPlatform = ".*-darwin"' "$config"; then
   sudo nixos-rebuild switch --flake ".#$host"
+  sudo tailscale up
   exit
 fi
 
@@ -42,3 +43,10 @@ fi
 
 # First build
 sudo "$nix" run nix-darwin/master#darwin-rebuild -- switch --flake ".#$host"
+
+# Sign in to Tailscale. The first time, it prints a link to open.
+sudo /run/current-system/sw/bin/tailscale up
+
+# macOS makes you allow these apps yourself, so open the right settings page.
+echo "Last step: turn on your apps in Accessibility (skhd and Hex)."
+open "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility"

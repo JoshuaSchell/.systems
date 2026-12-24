@@ -49,8 +49,9 @@ Create the user as `josh`
 
 By hand:
 
-- Allow skhd in System Settings > Privacy & Security > Accessibility.
-- Sign in to Tailscale: `sudo tailscale up`.
+- Sign in to Tailscale: `sudo tailscale up`. The install script runs this for you.
+- Turn on skhd and Hex in System Settings > Privacy & Security > Accessibility. The
+  install script opens this page when it finishes.
 
 ## Apply changes
 
