@@ -8,13 +8,4 @@
   # Used for backwards compatibility, please read the changelog before changing.
   system.stateVersion = 7; # $ darwin-rebuild changelog
   home-manager.users.${user}.home.stateVersion = "27.05";
-
-  system.defaults.dock.persistent-apps = [
-    "/Applications/Rex.app"
-    "/Applications/Zen.app"
-    "/Applications/Zed.app"
-    "/Applications/Claude.app"
-    "/Applications/T3 Code (Nightly).app"
-    "/System/Applications/Mail.app"
-  ];
 }

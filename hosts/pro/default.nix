@@ -4,13 +4,6 @@
   nixpkgs.hostPlatform = "aarch64-darwin";
 
   # Used for backwards compatibility, please read the changelog before changing.
-  system.stateVersion = 5; # $ darwin-rebuild changelog
-  home-manager.users.${user}.home.stateVersion = "24.05";
-
-  system.defaults.dock.persistent-apps = [
-    "/Applications/Rex.app"
-    "/Applications/Zen.app"
-    "/Applications/Zed.app"
-    "/System/Applications/Mail.app"
-  ];
+  system.stateVersion = 7; # $ darwin-rebuild changelog
+  home-manager.users.${user}.home.stateVersion = "27.05";
 }

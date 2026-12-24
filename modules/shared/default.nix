@@ -30,12 +30,11 @@
 
   programs.direnv.enable = true;
 
-  programs.zsh.enable = true;
-  programs.zsh.interactiveShellInit = ''
-    alias lg="lazygit"
-  '';
-  # Prompt config lives in .config/starship.toml.
-  programs.zsh.promptInit = ''
-    eval "$(${pkgs.starship}/bin/starship init zsh)"
-  '';
+  # Aliases for every machine, in both zsh and bash.
+  environment.shellAliases = {
+    lg = "lazygit";
+  };
+
+  # Sign in once per machine: $ sudo tailscale up
+  services.tailscale.enable = true;
 }

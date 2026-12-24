@@ -26,7 +26,10 @@ cd ~/.systems
 sudo nix run nix-darwin/master#darwin-rebuild -- switch --flake ".#<host>"
 ```
 
-By hand: allow skhd in System Settings > Privacy & Security > Accessibility.
+By hand:
+
+- Allow skhd in System Settings > Privacy & Security > Accessibility.
+- Sign in to Tailscale: `sudo tailscale up`.
 
 ## Apply changes
 

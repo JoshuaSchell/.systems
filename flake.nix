@@ -13,37 +13,16 @@
     };
   };
 
-  outputs =
-    {
-      self,
-      nixpkgs,
-      nix-darwin,
-      home-manager,
-      ...
-    }@inputs:
+  outputs = { self, nixpkgs, nix-darwin, home-manager, ... }@inputs:
     let
       inherit (nixpkgs.lib) genAttrs;
 
       user = "josh";
 
       # Everything a machine gets besides its platform's own modules.
-      mkHost =
-        {
-          builder,
-          platformModules,
-        }:
-        host:
-        let
-          specialArgs = {
-            inherit
-              inputs
-              self
-              user
-              host
-              ;
-          };
-        in
-        builder {
+      mkHost = builder: platformModules: host:
+        let specialArgs = { inherit inputs self user host; };
+        in builder {
           inherit specialArgs;
           modules = platformModules ++ [
             ./modules/shared
@@ -59,23 +38,16 @@
           ];
         };
 
-      mkDarwin = mkHost {
-        builder = nix-darwin.lib.darwinSystem;
-        platformModules = [
-          ./modules/darwin
-          home-manager.darwinModules.home-manager
-        ];
-      };
+      mkDarwin = mkHost nix-darwin.lib.darwinSystem [
+        ./modules/darwin
+        home-manager.darwinModules.home-manager
+      ];
 
-      mkNixos = mkHost {
-        builder = nixpkgs.lib.nixosSystem;
-        platformModules = [
-          ./modules/nixos
-          home-manager.nixosModules.home-manager
-        ];
-      };
-    in
-    {
+      mkNixos = mkHost nixpkgs.lib.nixosSystem [
+        ./modules/nixos
+        home-manager.nixosModules.home-manager
+      ];
+    in {
       # To add a machine: create hosts/<name>/default.nix (hostPlatform and
       # stateVersions, see hosts/pro; on NixOS also import its
       # hardware-configuration.nix), then add <name> to the matching list.
