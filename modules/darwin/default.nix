@@ -1,5 +1,5 @@
 # System-level config for every Mac.
-{ self, pkgs, user, ... }:
+{ self, pkgs, user, host, ... }:
 {
   imports = [ ./homebrew.nix ];
 
@@ -35,6 +35,33 @@
     ];
     finder.FXPreferredViewStyle = "clmv";
     loginwindow.GuestEnabled = false;
+
+    # Rex's settings window. Each rebuild resets these, so change them here too.
+    CustomUserPreferences."com.superlogical.rex" = {
+      "Workspace.appearance" = "dark";
+      "Workspace.darkThemeID" = "whitby-bay";
+      "Workspace.lightThemeID" = "merino-light";
+      "Workspace.interfaceStyle" = "useTheme";
+      "Workspace.appIcon" = "spook";
+      "Workspace.tabStyle" = "vertical";
+      "Workspace.sidebarPosition" = "left";
+      "Workspace.tabIconTintMode" = "off";
+      "Workspace.tabIconColorMode" = "activeTabs";
+      "Workspace.tabIconCount" = 3;
+      "Workspace.tabsFillAvailableSpace" = false;
+      "Workspace.shellIconTheme" = "default";
+      "Workspace.paneHeaderVisibility" = "always";
+      "Workspace.terminalCursorStyle" = "block";
+      "Workspace.activityGrouping" = "priority";
+      "rex.agents.names-sessions" = true;
+      "rex.client.label" = host;
+      "rex.client.remoteControl" = true;
+      "rex.server.tailnet-enabled" = true;
+      "rex.server.tailnet-hostname" = "${host}-rex";
+      "rex.developer-mode-enabled" = true;
+      SUEnableAutomaticChecks = true;
+      SUAutomaticallyUpdate = true;
+    };
   };
 
   # Caps Lock never engages (no light, no indicator); acts as Control instead.
