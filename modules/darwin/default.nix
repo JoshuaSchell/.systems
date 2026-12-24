@@ -23,16 +23,6 @@
   system.defaults = {
     dock.autohide = true;
     dock.show-recents = false;
-    dock.persistent-apps = [
-      "/System/Applications/System Settings.app"
-      "/Applications/Rex.app"
-      "/Applications/Zen.app"
-      "/Applications/Zed.app"
-      "/Applications/Claude.app"
-      "/Applications/T3 Code (Nightly).app"
-      "/Applications/Hex.app"
-      "/System/Applications/Mail.app"
-    ];
     finder.FXPreferredViewStyle = "clmv";
     loginwindow.GuestEnabled = false;
 
