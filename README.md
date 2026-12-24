@@ -10,21 +10,42 @@ Replace `<host>` below with the machine's name.
 
 Create the user as `josh`, then:
 
-```sh
-# 1. Homebrew (also installs git). nix-darwin manages packages but not Homebrew itself.
-#    Run the "Next steps" it prints so `brew` and `zed` are on PATH.
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+1. Install Apple's command line developer tools, which include `git`. Wait for the
+   installer window to finish before moving on.
 
-# 2. Nix, using the installer nix-darwin recommends. Open a new terminal afterwards.
-curl -sSf -L https://install.lix.systems/lix | sh -s -- install
+   ```sh
+   xcode-select --install
+   ```
 
-# 3. This repo (HTTPS, since there is no SSH key yet).
-git clone https://github.com/JoshuaSchell/.systems.git ~/.systems
-cd ~/.systems
+2. Install Homebrew. nix-darwin manages packages but not Homebrew itself. Run the
+   "Next steps" it prints so `brew` and `zed` are on PATH.
 
-# 4. First build.
-sudo nix run nix-darwin/master#darwin-rebuild -- switch --flake ".#<host>"
-```
+   ```sh
+   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+   ```
+
+3. Install Nix, using the installer nix-darwin recommends. Open a new terminal afterwards.
+
+   ```sh
+   curl -sSf -L https://install.lix.systems/lix | sh -s -- install
+   ```
+
+4. Set up SSH for GitHub:
+   - [Generate an SSH key and add it to the ssh-agent](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent)
+   - [Add the SSH key to your GitHub account](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account)
+
+5. Clone this repo.
+
+   ```sh
+   git clone git@github.com:JoshuaSchell/.systems.git ~/.systems
+   cd ~/.systems
+   ```
+
+6. Run the first build.
+
+   ```sh
+   sudo nix run nix-darwin/master#darwin-rebuild -- switch --flake ".#<host>"
+   ```
 
 By hand:
 
